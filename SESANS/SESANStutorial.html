@@ -1,0 +1,161 @@
+<!DOCTYPE HTML>
+
+<html>
+	
+<head>
+<title>Tutorial SESANS</title> 
+<link rel="icon" href="../favicon.png" type="image/x-icon" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<link rel="stylesheet" href="../assets/css/main.css" />
+<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1J6V1SM060"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-1J6V1SM060');</script>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+<div id="main">
+
+<div class="inner">
+
+<h4><a href="../index.html">Home</a></h4>
+
+<h1>Tutorial: Spin-Echo Small-Angle Neutron Scattering (SESANS)</h1>
+<p>Contributors: Wim G. Bouwman and Lassi Tiihonen.</p>
+<p>
+<img src="sesanslogo.png" style="width:400px"/><br> 
+<em>Even though the neutron is neutral, it has a magnetic spin (illustrated here by the arrow). SESANS uses precession of the spin in magnetic fields with inclined interfaces to obtain a much higher resolution than in conventional SANS.</em></a>
+</p>
+<h4>Before you start</h4>
+<ul>
+	<li>If you are new to small-angle scattering, we recommend that you do the <a href="../Shapes/Shapes.html" target="_blank">Shapes tutorial</a> first.</li>
+	<li>If you are new to fitting data, we recommend that you do the <a href="../Spheres/Spheres.html" target="_blank">Spheres tutorial</a> first.</li>
+	<li>If you are interested in correlations between particles, we recommend that you do the <a href="../StructureFactors/StructureFactors.html" target="_blank">Structure factors tutorial</a> first.</li>
+	<li>If you want to analyse data, download and install <a href="https://www.sasview.org" target="_blank">SasView</a> (on MacOS: you need to install Xcode first)</li>
+</ul>
+	
+<h4>Learning outcomes</h4>
+	Learn how to fit a geometrical model to SESANS data and apply this to answer structural questions about the sample.
+<ul>
+		<li>Simulate SESANS data of several shapes of particles with and without a structure factor.</li>
+		<li>Determine visually main structural features of samples by visual inspection of the SESANS pattern.</li>
+		<li>Fit basic form and structure factors.</li>
+</ul>
+
+<h4>Introductory remarks</h4>
+	<p>
+		SESANS measures the decrease in polarisation as a function of either wavelength, tilt angle of the applied magnetic field, the magnetic field or length of the path of the magnetic field.
+		This translates into a projected correlation function of the scatterling length density of the sample as a function of probed length, the spin-echo length.
+		This yields structural information of the sample in real space on length scales of typically micrometres.
+		For a review of SESANS, see <a href="https://doi.org/10.1016/j.foostr.2021.100235" target="_blank">Bouwman (2021)</a>.
+	</p>
+
+<h4>Part I: Generate a sphere</h4>
+	<p>
+		Go to <a href="https://sastools.org/Shape2SAS/webapp.html" target="_blank">Shape2SAS</a>, and generate a sphere with a radius of 500 Angstrom. 
+		You have to click on the bottom-left of the window "Calculate SESANS", then "Submit". <br>
+		Shape2SAS generates five plots (besides from visualization of the particle):
+	<ol> 
+		<li>A pair distance distribution. This function is closely related to the SESANS signal.</li>
+		<li>Calculated scattering, normalized. This is the form factor, $P(q)$. It contains information about the size and shape of the particle.</li>
+		<li>Simulated scattering, showing what real SAXS or SANS data for that sample may look like, if actually measured.</li>
+		<li>Simulated SESANS, showing the absolute SESANS correlation function as a function of spin-echo length.</li>
+		<li>Simulated experimental SESANS, including noise as a function of the measured polarisation as a function of spin-echo length.</li>
+	</ol>
+		Try to compare this calculation with a smaller or larger sphere, e.g. by changing the radius to 200 or 2000 Angstrom, respectively.<br>
+		What do you observe? How does the pair distance distribution change? How does the form factor change? How does the SESANS signal change?<br>
+		Did you notice that the SESANS signal is very similar to the pair distance distribution at larger spin-echo length?<br>
+		At which spin-echo length reaches the SESANS signal a value close to zero? The radius, diameter or maximum length present within the sphere?<br>
+		How does the signal vary with volume fraction? Try to change the volume fraction of the sphere to 0.1, 0.2, 0.3, 0.4 and 0.5, and see how the SESANS signal changes.<br>
+		Read in the calculated data with added noise from the file "lnPsim.ses" into SasView, and fit the data with the "Sphere" model. 
+		SasView will automatically detect that the data is SESANS data, and will apply the Hankel transform to the model to obtain the SESANS signal.
+	</p>
+
+<h4>Part II: Cylinder</h4>
+	<p>
+	Generate a cylinder with a radius of 100 Angstrom and a length of 1000 Angstrom.<br>
+		What do you observe? Can you see features corresponding to the diameter and the length?<br>
+		Play around with the aspect ratio of the cylinder. Do you still recognise the length for a smaller aspect ratio? Why would this be different from the larger aspect ratio?
+	</p>
+
+<h4>Part III: Core-shell</h4>
+	<p>
+		Core-shell systems are much more fun in real space than in reciprocal space <a href="https://doi.org/10.1016/S0921-4526(99)01252-1" target="_blank">Bouwman and Rekveldt, (2000)</a>.<br>
+		You will need more points to model the system than for a simple solid sphere to have enough statistical resolution.<br>
+		For example a 5-shell structure: with radii of 30, 50, 70, 90, and 100 Angstrom and in sign alternating SLD's.
+		Make sure you have marked "Exclude overlap regions."<br>
+		Can you assign the peaks in the SESANS signal to the different shells?<br>
+		What happens if you change the thickness of the shells? What is the criterium for obtaining the most pronounced peaks?<br>
+		You can now compare this to core shell systems in reciprocal space <a href="../CoreShell/CoreShell.html" target="_blank">CoreShell tutorial</a> first.<br>
+		You can also try to fit the SESANS data with the "Core shell" model in SasView.
+		Are there multiple solutions? How do the parameters compare to the ones you entered?
+	</p>
+
+<h4>Part IV: Structure factors</h4>
+    <p>
+	<ol> 
+		<li>The most simple structure factor is 2 spheres separated over a certain distance.<br>
+		For example 2 touching spheres with radii of 250 Angstrom at x_com = - 250 and x_com = 250, respectively.<br>
+		Now you could try to increase the distance between the spheres and look how the signal changes.</li>
+		<li>You can also try a more realistic structure factor, for example the hard-sphere structure factor.<br>
+		This calculation is a beta version, since the structure factor is optimised in the SANS region. It is not reliable in the micrometres range where SESANS operates.<br>
+		For example, set the hard-sphere radius equal to the sphere radius and use a volume fraction of 0.2. You can play around with this concentration to see at which level you observe an effect of the structure factor.<br>
+		SESANS is more sensitive to structure factors than SANS <a href="https://doi.org/10.1039/C3SM53027B" target="_blank">Washington et al. (2014)</a>.</li>
+	</ol>
+    </p>
+
+
+<h4>Challenges</h4>
+	There are two challenges for you to try out your new skills. You can do them in any order, but we recommend that you first do the first challenge, and then the second one.<br>:
+	<ul>
+		<li>Challenge 1: Download these <a href="Delft.ses" target="_blank">data from Delft University of Technology</a> and fit them in SasView. Data with the extension "ses" are considered to be SESANS data by SasView. 
+			The Hankel-transform to go from a SAS model to SESANS is taken into account as a resolution function <a href="https://doi.org/10.3233/JNR-200154" target="_blank">Bakker et al. (2020)</a>.
+			 What kind of model describes the data?</li>
+		<li>Challenge 2: Download these <a href="ISIS.ses" target="_blank">data from ISIS</a> and fit them in SasView. What kind of model describes the data?</li>
+	</ul>
+
+<h4>Perspectives</h4>
+<p>
+	SESANS has many applications: in food science (<a href="https://doi.org/10.1016/j.foostr.2021.100235" target="_blank">Bouwman (2021)</a>), 
+	in the study of colloids (<a href="https://doi.org/10.1039/C3SM53027B" target="_blank">Washington et al. (2014)</a>), 
+	and in emulsion (<a href="https://doi.org/10.1021/acs.langmuir.4c05364" target="_blank">Grünewald et al. (2025)</a>).  
+</p>
+
+<!--
+DO NOT CHANGE ANYTHING BELOW
+-->
+
+<h4>Help and feedback</h4>
+	Help us improve the tutorials by 
+	<ul>
+		<li>Reporting issues and bugs via our <a href="https://github.com/andreashlarsen/SAStutorials/issues" target="_blank" >GitHub page</a>. This could be typos, dead links etc., but also insufficient information or unclear instructions.</li>
+		<li>Suggesting new tutorials/additions/improvements in the <a href="https://github.com/andreashlarsen/SAStutorials/discussions" target="_blank" >SAStutorials forum</a>.</li>
+		<li>Posting or answering questions in the <a href="https://github.com/andreashlarsen/SAStutorials/discussions" target="_blank" >SAStutorials forum</a>.</li>
+	</ul>
+<br>
+	
+<h4><a href="../index.html">Home</a></h4>
+
+<!-- end inner -->
+</div>
+	
+<!-- end main -->
+</div>
+
+<!-- end wrapper -->
+</div>
+	
+<!-- Scripts -->
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/browser.min.js"></script>
+<script src="../assets/js/breakpoints.min.js"></script>
+<script src="../assets/js/util.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};</script> 
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+</body>	
+</html>
